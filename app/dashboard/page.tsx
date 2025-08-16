@@ -10,6 +10,7 @@ import { Gamepad2, LogOut, User, Trophy } from "lucide-react"
 export default function Dashboard() {
   const [user, setUser] = useState<any>(null)
   const [loading, setLoading] = useState(true)
+  const [onlinePlayers, setOnlinePlayers] = useState(3)
   const router = useRouter()
 
   useEffect(() => {
@@ -26,6 +27,12 @@ export default function Dashboard() {
     }
 
     getUser()
+
+    const interval = setInterval(() => {
+      setOnlinePlayers(Math.floor(Math.random() * 8) + 2)
+    }, 30000)
+
+    return () => clearInterval(interval)
   }, [router])
 
   const handleSignOut = async () => {
@@ -44,6 +51,15 @@ export default function Dashboard() {
   return (
     <div className="gradient-bg min-h-screen p-4">
       <div className="max-w-4xl mx-auto">
+        <div className="flex items-center justify-center mb-4">
+          <div className="glass-card border-white/20 px-4 py-2 rounded-full">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+              <span className="text-white font-sans text-sm">{onlinePlayers} players online</span>
+            </div>
+          </div>
+        </div>
+
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-3xl font-bold text-white font-sans">Dashboard</h1>
           <Button
@@ -56,7 +72,6 @@ export default function Dashboard() {
           </Button>
         </div>
 
-        {/* Welcome Card */}
         <Card className="glass-card border-white/20 mb-8">
           <CardHeader>
             <CardTitle className="text-2xl text-white font-sans flex items-center gap-2">
@@ -75,7 +90,6 @@ export default function Dashboard() {
           </CardContent>
         </Card>
 
-        {/* Quick Stats Placeholder */}
         <Card className="glass-card border-white/20">
           <CardHeader>
             <CardTitle className="text-xl text-white font-sans">Quick Stats</CardTitle>
